@@ -28,3 +28,6 @@ print(joined_df.columns.tolist())
 joined_df.to_sql("analytics", conn, index=False, if_exists="replace")
 print(pd.read_sql("SELECT COUNT (*) FROM analytics",conn))
 print("Correlation:", joined_df["systolic_bp"].corr(joined_df["wait_time_minutes"])) #correlation
+
+joined_df["high_bp"] = joined_df["systolic_bp"] >= 140
+print(joined_df.groupby("high_bp")["wait_time_minutes"].mean())
